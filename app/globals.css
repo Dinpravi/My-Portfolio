@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #07070f;
+  --color-surface: #0e0e1b;
+  --color-raised: #15152a;
+  --color-line: #25253f;
+  --color-text: #eeeefa;
+  --color-muted: #a3a3c2;
+  --color-blue: #4f7dff;
+  --color-violet: #8b5cf6;
+}
+
+/* Wide and tall enough for the full-bleed hero composition */
+@custom-variant cine (@media (min-width: 64rem) and (min-height: 38.75rem));
+
+@theme {
+  --animate-camera: camera 9s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-line: line 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade: fade 1.2s ease-out both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-dash: dash 1.1s linear infinite;
+
+  @keyframes camera {
+    from { transform: scale(1); }
+    to { transform: scale(1.05); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(1.25rem); }
+  }
+  @keyframes line {
+    from { transform: translateY(110%); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+  @keyframes float {
+    50% { transform: translateY(-10px); }
+  }
+  /* Moves a "2 12" dash pattern along a path: one full pattern per loop */
+  @keyframes dash {
+    to { stroke-dashoffset: -14; }
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+  }
+  /* Tailwind 4 resets buttons to the default cursor; clickable things should look clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-violet) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(100deg, #7ea0ff, #b794ff);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Faint blueprint grid used behind cinematic sections */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(139 92 246 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(79 125 255 / 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+}
+
+/* No hairline where the hero fades into the first section */
+#top + section {
+  border-top-color: transparent;
+}
+
+/* Keep the page still behind an open project dialog */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
